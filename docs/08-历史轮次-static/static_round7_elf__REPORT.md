@@ -1,0 +1,22 @@
+# task-74｜从 ELF 动态字追实际使用方：只读边界
+
+树 `tree-f84a65c44c8a33df`。只在 `analysis/static_round7_elf` 新增脚本和日志，未改旧证据。只读[原片](../j501_parts/A7LS-Firmware.bin)，48,369,664 B；PowerShell `Get-FileHash` 与本轮脚本前后读到的 HEX 为 `a83df5f9b433e8e93c18c9ceedf199b7fc9f91da0c699c6a24c4c5c677268dad`。仅静态原字、主机整数及 Capstone 5.0.7 识码；未执行/仿真/加载或重定位目标，未生成文件和系统映像。`A=0x2447f68` 始终是原片中的 ELF 文件起点，不是可证明的运行 VA 或装载基址。
+
+## 1｜可复读的声明、反例和强边界
+
+- **程序头是实际字节；下表只列原 ELF 字段，不代表已装载。** `A+0x34` 的八条 32 B 项，只有第 3/4 条是 LOAD，第 5 条是 PT_DYNAMIC。原片 `[A,A+0x134)` 的 SHA-256 为 `c8c1803a2a09d4792cc4289a3dbb53d0d90a868273a7f86a52f3e5ac5ea0fb03`；头加程序头以 `_nt_table` 读得 `(0x34,0xee4,0x05000202,52,32,8,40,27,26)`。[逐条字段](frames.stdout.readable.txt#L3-L16)给出 `e_entry=0x86cc`，LOAD0 为 `(p_offset,p_vaddr,p_paddr,p_filesz,p_memsz,p_flags,p_align)=(0,0x8000,0x8000,0xc74,0xc74,5,0x8000)`，LOAD1 为 `(0xc74,0x10c74,0x10c74,0x15c,0x160,6,0x8000)`，DYNAMIC 为 `(0xc80,0x10c80,0x10c80,0xf0,0xf0,6,4)`。原文件区间分别是 `[0x2447f68,0x2448bdc)`、`[0x2448bdc,0x2448d38)`、`[0x2448be8,0x2448cd8)`；这仅说明源字节交叠，非已应用页权限或装载产生。
+- **`0x2448ce4` 位于两组表的重叠文件域。** 在真实动态窗起点 `A+0xc80=0x2448be8` 偏移 `0x6c` 的字是 `d0 85 00 00`，在 `PT_DYNAMIC` 读法为 `DT_STRTAB=0x85d0`；在同一原片上随后 `E=0x2450c4c`。最直接的已实现对应是原字节位置 `A+0x8ce4=E` 的四字为 `07 30 c5 e5`（`0xe5c53007`），`A+0x8ce8=E+4` 只有 `38 30 96 e5`；两种位置算术仅作核对，不推出动态表有值的含义。`A+0xcc4` 及 `A+0xc58` / `A+0xd0c` 等交叠字窗，在同源 LOAD1/动态两种解释里被划分或重跨到不同字段；源字节相同不是建立独立表或给 `0x85d0` 指定运行所指的证据。
+- **原字节能识码，但这份证据不支持 A 是规范程序装载起点。** ELF 的 0x134 B 头之后 `A+0x134..0x8c74` 逐字节读得 [111 个非零字节](frames.stdout.readable.txt#L16-L17)，不是“其间全为零”。紧邻程序头的原始字 `d0 8c 00 00 48 00 00 00 ...` 在零基假设下只呈带 `andeq` 条件的 A32 形态；按 ELF-relative 偏移取 `[A+0x84bc]`、`[A+0x85c4]`、`[A+0x8b2c]` 得到可识码，但属于同样的混合字节区，未形成只属于该 ELF 的代码域。`A+0x8c74..A+0xc80` 也不是全零。零基映射的反例不是“零字节必坏”，而是可核字/指令与该声明表达不统一：例如 ELF-relative `0x10c80` 按源文件读在 `0x2458be8` 起是 `03 00 52 e1 04 00 00 1a ...`；声明 LOAD1 的源文件 `A+0xc74` 反而是 `00 00 53 e3 07 00 00 0a ...`（见[索引原字](indexed.stdout.txt#L8-L11)和[帧字节](frames.stdout.readable.txt#L20)）。这排除了把“表/字节可解释”直接升级成“按这些字段已装入”；不排除未见的封装、变换或另一装载方案，也不判原片或设备损坏。
+- **数值相等并非被使用的确证。** `E` 的 A32 读法 `[0x2450c20..0x2450c34]` 可识为 `strb r3,[r5,#7]`、`strb r3,[r5,#8]`、`lsr r2,r3,#8`、`strb r2,[r5,#9]`，随后有移位存储及两字载入的局部形态；不能仅从 `E` 上方的八位或这些指令断言读的是 `DT_STRTAB`，也不能证明从常规入口进入。六个数（`0x85d0`、五个源文件位置）按小端 4 B 对齐在原片做有限原字命中（[查询](strings.stdout.readable.txt#L201-L206)）均为零；查询含 `0x8ce4`，其余数值不是整片加载器引用穷尽。
+
+## 2｜两个字窗：相邻可识码、局部执行形态与上限
+
+- **非连续片段，不能剪成另一个对象。** `E=0x2450c4c` 向左最多 11 字（到 `0x2450c20`）是 A32 可识码，`E-4=0x2450c48` 仍是 `0xe5c53008`，`E-12` 是零字；`E` 本身是 `07 30 c5 e5`。`F=0x2450a94`（来自把 `0x8b2c` 当 ELF-relative 偏移，落在 `A+0x8b2c`）到 `F+8` 为止也有三字 A32 可识码，`F+0x0c` 是 `bl` 的编码 `95 f9 ff eb`，上下文见[数据字窗](tables.stdout.readable.txt#L48-L51)及[索引字](indexed.stdout.txt#L9-L10)。上方/下方均已用原字定位，不是因有一处 `BL` 就把两窗认作完整函数。这里的 A32 标签仅是读者定位，后续 `BL` 字按同模式解析也不表示目标或调用实际发生。
+- **相关指针窗和主入口。** `A+0x85d0` 的 `20 20 94 e5 00 00 52 e3` 在 A32 局部形态上呈 `ldr r2,[r4,#32]; cmp r2,#0`，但无已证调用链从 `0x85d0` 到达它；`A+0x851c` 的 `05 00 a0 e1 ... f0 85 bd e8` 是 `mov r0,r5` 后若干栈移位与 LDM 恢复形态，不能仅靠“看起来像 `pop`”推定已作为 DT_INIT 被调用。主入口的 `A+0x86cc` 原字 `10 20 83 e2 e4 fc ff eb` 静态 A32 可读为 `add r2,r3,#0x10`、`bl #0x244f9d0`（这是位置标签，不是已证目标）。这些提供了局部关系，没有把显式程序头、`DT_*`、`e_entry` 接到真实调用者。`A+0x8b2c` 原两字可由索引直接验证为 `04 60 8d e5 08 50 8d e5`；另外在四字节 `0x4ffa9c` 的命中起点实际为 ASCII `l_amb\parts\PrKER...` 的源路径素材，不是该指令编码；静态 Capstone 在这处低段 A32 勉强识别成特权非典型指令，另有 Thumb 把 ISO-8859 风格字串误译成存储，二者不能被视作控制流证据。[原始字符串与静态码](ops.stdout.readable.txt#L3-L32)、[压缩原字节](compact.stdout.txt)。
+
+## 3｜实际退出、检查器故障和交付边界
+
+- **有限目的已核到边界。** 没有找到把 `0x85d0` 或 `DT_*` 值连接到实际调用参数、重定位写入位置、指令取用或已装页状态的证据；因此只报告局部位点及反例，不给推测的装载算法或运行成功结论。`task-74` 以本轮限检止步，后续仍需新的实际装载器调用链/装载后证据，而非给字面标签补名称。
+- **本轮主机退出。** `frames`、`dynamic`、`tables`、`strings` 及 `indexed`/`compact` 最终均为 [0](frames.exit.txt)/[0](dynamic.exit.txt)/[0](tables.exit.txt)/[0](strings.exit.txt)/[0](indexed.exit.txt)/[0](compact.exit.txt)；`ops` 退出 [0](ops.exit.txt)，只是该模式的有限显示，后续 T32 窗口 `0x50ffa9c`、`0x5777c` 打印为空，不是无码的证据。`op32`、`outside` **最终仍实际退出 1**，未当作完整通过：[op32 错误及位置](op32.stderr.readable.txt#L11-L20)（检查器对稀疏读取各片长度假设错误）、[outside 错误及位置](outside.stderr.readable.txt#L11-L21)（检查器算术和缓冲假设错误）；窗口中间曾拿编译位置当原片偏移、稀疏内存越界，首次哈希字符串断言也实退 1。[初版](initial.exit.txt)、[多次草稿](dynamic-draft.exit.txt)、[op32 当前失败](op32.exit.txt)与[相邻模式当前失败](outside.exit.txt)保留；早期草稿 stdout 的编译位标签/空白不代表原片。没有改原片、旧证或把失败抹掉。PowerShell 16 位日志保留原始字节，对应可读副本是已存日志的转码，不作为新增原片。
+
+**供主线复算的非镜像素材：** [定长字节窗](frames.stdout.readable.txt)、[E 码窗](dynamic.stdout.readable.txt)、[索引十六进制](indexed.stdout.txt)、[有限表查与对齐字](tables.stdout.readable.txt)、[原始压缩字窗](compact.stdout.txt)；主机退出和未通过项以上述各 `.exit.txt`/`.stderr.txt` 为准。
