@@ -1,0 +1,28 @@
+#!/bin/sh
+
+#put the service which have to be initiated after hibernation and wifi start
+
+#enable daemon to handle network msg
+if [ -x /usr/bin/network_message_daemon ]; then
+	network_message_daemon
+fi
+
+if [ -x /usr/local/share/script/web.sh ]; then
+	/usr/local/share/script/web.sh
+fi
+
+# Nat, test only =====================
+echo "========== S60 script ================"
+cec_wifi_ipc &
+
+/usr/bin/wivideo &
+#killall cherokee-worker AmbaOnDemandRTSPServer
+
+
+#sleep 1
+#/usr/sbin/cherokee-worker-cec -a -C /etc/cherokee.conf -j -s &
+/usr/bin/AmbaOnDemandRTSPServer --en_audio --en_rtcp &
+
+#sleep 1
+##send AMSG_CMD_BOSS_BOOTED
+boot_done

@@ -1,0 +1,93 @@
+#!/bin/sh
+
+#prefare for vffs
+mkdir -p /tmp/fuse
+mkdir -p /tmp/fuse_a
+mkdir -p /tmp/fuse_d
+mkdir -p /tmp/fuse_z
+mkdir -p /tmp/live
+mkdir -p /tmp/mjpeg
+mkdir -p /tmp/wifi
+
+AMBA_VFS="vffs"
+echo "Mount Ambarella virtual file system: ${AMBA_VFS}"
+if [ "${AMBA_VFS}" == "vffs" ]; then
+	if [ -x /usr/bin/vffs ]; then
+		if [ -e /dev/mmcblk0p12 ]; then
+			vffs /tmp/fuse_a -l 'm' -o big_writes -s
+		else
+			vffs /tmp/fuse_a -l 'a' -o big_writes -s
+		fi
+		vffs /tmp/fuse_d -l 'd' -C 1 -o big_writes -s
+		vffs /tmp/fuse_z -l 'z' -s
+	fi
+elif [ "${AMBA_VFS}" == "ambafs" ]; then
+	if [ -e /dev/mmcblk0p12 ]; then
+		mount -t ambafs m: /tmp/fuse_a
+	else
+		mount -t ambafs a: /tmp/fuse_a
+	fi
+	mount -t ambafs d: /tmp/fuse_d
+	mount -t ambafs z: /tmp/fuse_z
+fi
+
+#mount -o sync -t ubifs ubi0:pref /pref
+touch /tmp/fuse_a/.exist
+if [ -e /tmp/fuse_a/.exist ]; then
+	mkdir -p /tmp/fuse_a/pref
+	mount --bind /tmp/fuse_a/pref /pref
+	rm -f /tmp/fuse_a/.exist
+else
+	echo 'Warning: a:\ is offline!'
+	mkdir /tmp/pref
+	mount --bind /tmp/pref /pref
+fi
+
+if [ -f /usr/local/share/script/amba.html ]; then
+	cp /usr/local/share/script/amba.html /tmp/mjpeg/index.html
+fi
+
+#enable Network daemon
+[ -x /usr/bin/ombra ] && (ombra > /dev/null 2>&1)
+
+#enable Webupload daemon
+[ -x /usr/bin/dvf2web ] && dvf2web --daemon
+
+#enable AmbaStreamer
+if [ -f /usr/bin/AmbaStreamSVC ]; then
+	/usr/bin/AmbaStreamSVC &
+fi
+
+#enable AmbaMqueue daemon
+if [ -x /usr/bin/amba_mq_handler ]; then
+	amba_mq_handler
+fi
+
+#enable lnxfio_stream daemon
+if [ -x /usr/bin/lu_lnxfio_stream ]; then
+        nice -n -20 /usr/bin/lu_lnxfio_stream
+fi
+
+#enable amba_qrconfig daemon
+if [ -x /usr/bin/amba_qrconfig ]; then
+        /usr/bin/amba_qrconfig
+fi
+
+#for bootup speed, some modules are preloaded before hibernate
+if [ -x /usr/local/share/script/preload.sh ]; then
+	/usr/local/share/script/preload.sh
+fi
+if [ -x /usr/local/share/script/bt_preload.sh ]; then
+	/usr/local/share/script/bt_preload.sh
+fi
+
+#for ar6004 WoWLAN
+mount -t debugfs none /sys/kernel/debug/
+
+#Apply TCP tuning parameters
+if [ -x /usr/local/share/script/tcp_script.sh ]; then
+	/usr/local/share/script/tcp_script.sh
+fi
+
+#login telnet by 'default'
+#telnetd

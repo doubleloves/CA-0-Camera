@@ -1,0 +1,1 @@
+console=ttyS1 ubi.mtd=lnx root=ubi0:linux rootfstype=ubifs

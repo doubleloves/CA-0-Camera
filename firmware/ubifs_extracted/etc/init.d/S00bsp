@@ -1,0 +1,16 @@
+#!/bin/sh
+
+mount -t tmpfs none /dev
+mkdir -p /dev/pts
+mkdir -p /dev/shm
+mount -a
+
+mkdir -p /tmp/lib /tmp/run /tmp/disk /tmp/log
+
+hostname -F /etc/hostname
+
+#/dev/random does not work
+ln -sf /dev/urandom /dev/random
+
+#for dnsmasq.leases
+mkdir -p /var/lib/misc

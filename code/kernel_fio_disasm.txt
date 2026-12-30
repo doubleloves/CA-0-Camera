@@ -1,0 +1,811 @@
+80031440: mov     ip, sp
+80031444: push    {r3, r4, r5, r6, fp, ip, lr, pc}
+80031448: sub     fp, ip, #4
+8003144c: ldr     r3, [pc, #0x68]
+80031450: mov     r6, r1
+80031454: ldr     r2, [r3, #0x3f0]
+80031458: tst     r2, #1
+8003145c: beq     #0x8003149c
+80031460: ldr     r2, [r3, #0x30c]
+80031464: mov     r5, #0
+80031468: str     r2, [r1]
+8003146c: str     r5, [r3, #0x30c]
+80031470: ldr     r2, [r1, #8]
+80031474: cmp     r2, r5
+80031478: ble     #0x8003149c
+8003147c: mov     r4, r1
+80031480: ldr     r3, [r4, #0xc]
+80031484: add     r5, r5, #1
+80031488: cmp     r3, #1
+8003148c: beq     #0x800314a4
+80031490: cmp     r5, r2
+80031494: add     r4, r4, #0xc
+80031498: blt     #0x80031480
+8003149c: mov     r0, #1
+800314a0: ldm     sp, {r3, r4, r5, r6, fp, sp, pc}
+800314a4: ldr     r3, [r4, #0x10]
+800314a8: ldr     r0, [r4, #0x14]
+800314ac: ldr     r1, [r6]
+800314b0: blx     r3
+800314b4: ldr     r2, [r6, #8]
+800314b8: b       #0x80031490
+800314c0: mov     ip, sp
+800314c4: push    {fp, ip, lr, pc}
+800314c8: sub     fp, ip, #4
+800314cc: subs    r3, r0, #0
+800314d0: mov     r2, r1
+800314d4: beq     #0x80031508
+800314d8: ands    r0, r3, #7
+800314dc: bne     #0x80031534
+800314e0: cmp     r1, #3
+800314e4: bhi     #0x8003151c
+800314e8: ldr     ip, [pc, #0x58]
+800314ec: lsl     r1, r1, #4
+800314f0: add     r1, r1, #0xf0000000
+800314f4: add     r1, r1, #0x5300
+800314f8: str     r3, [ip, r2, lsl #2]
+800314fc: mov     r3, #0xc0000000
+80031500: str     r3, [r1]
+80031504: ldm     sp, {fp, sp, pc}
+80031508: ldr     r1, [pc, #0x3c]
+8003150c: ldr     r0, [pc, #0x3c]
+80031510: bl      #0x802fee88
+80031514: mvn     r0, #0x15
+80031518: ldm     sp, {fp, sp, pc}
+8003151c: ldr     r1, [pc, #0x28]
+80031520: mov     r3, #4
+80031524: ldr     r0, [pc, #0x28]
+80031528: bl      #0x802fee88
+8003152c: mvn     r0, #0x15
+80031530: ldm     sp, {fp, sp, pc}
+80031534: ldr     r1, [pc, #0x10]
+80031538: ldr     r0, [pc, #0x18]
+8003153c: bl      #0x802fee88
+80031540: mvn     r0, #0x15
+80031544: ldm     sp, {fp, sp, pc}
+8003154c: eorshi  r5, r0, ip, lsr #9
+80031550: eorshi  r4, r8, r0, lsl #1
+80031554: mlashi  r8, r4, pc, r3
+80031558: mlashi  r8, ip, r0, r4
+8003155c: mov     ip, sp
+80031560: push    {fp, ip, lr, pc}
+80031564: sub     fp, ip, #4
+80031568: ldr     r3, [pc, #0x78]
+8003156c: sub     r0, r0, #1
+80031570: ldr     r2, [r3]
+80031574: ldr     r3, [r3, #0x80]
+80031578: cmp     r0, #5
+8003157c: ldrls   pc, [pc, r0, lsl #2]
+80031580: b       #0x800315a0
+80031584: mulhi   r3, ip, r5
+80031588: ldrdhi  r1, r2, [r3], -r8
+8003158c: strhhi  r1, [r3], -ip
+80031590: strhhi  r1, [r3], -r0
+80031594: andhi   r1, r3, ip, asr #11
+80031598: strhhi  r1, [r3], -r0
+8003159c: bic     r3, r3, #0x30000000
+800315a0: ldr     r1, [pc, #0x40]
+800315a4: str     r3, [r1, #0x80]
+800315a8: str     r2, [r1]
+800315ac: ldm     sp, {fp, sp, pc}
+800315b0: bic     r2, r2, #1
+800315b4: orr     r3, r3, #0x30000000
+800315b8: b       #0x800315a0
+800315bc: bic     r3, r3, #0x30000000
+800315c0: bic     r2, r2, #1
+800315c4: orr     r3, r3, #0x20000000
+800315c8: b       #0x800315a0
+800315cc: orr     r2, r2, #1
+800315d0: orr     r3, r3, #0x30000000
+800315d4: b       #0x800315a0
+800315d8: bic     r3, r3, #0x30000000
+800315dc: orr     r2, r2, #1
+800315e0: orr     r3, r3, #0x10000000
+800315e4: b       #0x800315a0
+800315ec: mov     ip, sp
+800315f0: push    {r3, r4, fp, ip, lr, pc}
+800315f4: sub     fp, ip, #4
+800315f8: cmp     r0, #4
+800315fc: mov     r4, r0
+80031600: bge     #0x80031628
+80031604: mov     r0, #1
+80031608: bl      #0x801b062c
+8003160c: mov     r0, #2
+80031610: bl      #0x801b062c
+80031614: ldr     r3, [pc, #0x28]
+80031618: mov     r0, r4
+8003161c: str     r4, [r3]
+80031620: bl      #0x8003155c
+80031624: ldm     sp, {r3, r4, fp, sp, pc}
+80031628: cmp     r0, #5
+8003162c: ble     #0x8003160c
+80031630: cmp     r0, #6
+80031634: bne     #0x80031604
+80031638: mov     r0, #1
+8003163c: bl      #0x801b062c
+80031640: b       #0x80031614
+80031644: eorshi  r7, pc, r8, ror #17
+80031648: mov     ip, sp
+8003164c: push    {fp, ip, lr, pc}
+80031650: sub     fp, ip, #4
+80031654: ldr     r0, [pc, #0xc]
+80031658: bl      #0x80302690
+8003165c: mov     r0, #1
+80031660: bl      #0x800315ec
+80031664: ldm     sp, {fp, sp, pc}
+80031668: eorshi  r4, sp, r8, lsr r7
+8003166c: mov     ip, sp
+80031670: push    {r4, r5, fp, ip, lr, pc}
+80031674: sub     fp, ip, #4
+80031678: ldr     r4, [pc, #0x70]
+8003167c: mov     r5, r0
+80031680: ldr     r3, [r4]
+80031684: ldr     r3, [r4]
+80031688: cmp     r3, r0
+8003168c: beq     #0x800316d4
+80031690: mov     r3, #0
+80031694: cmp     r5, #4
+80031698: str     r3, [r4]
+8003169c: bge     #0x800316b4
+800316a0: mov     r0, #2
+800316a4: bl      #0x801b0294
+800316a8: mov     r0, #1
+800316ac: bl      #0x801b0294
+800316b0: ldm     sp, {r4, r5, fp, sp, pc}
+800316b4: cmp     r5, #5
+800316b8: bgt     #0x800316c8
+800316bc: mov     r0, #2
+800316c0: bl      #0x801b0294
+800316c4: ldm     sp, {r4, r5, fp, sp, pc}
+800316c8: cmp     r5, #6
+800316cc: bne     #0x800316a0
+800316d0: b       #0x800316a8
+800316d4: ldr     r0, [r4, #4]
+800316d8: cmp     r0, #0
+800316dc: beq     #0x80031690
+800316e0: cmp     r5, r0
+800316e4: beq     #0x80031690
+800316e8: bl      #0x8003155c
+800316ec: b       #0x80031690
+800316f0: eorshi  r7, pc, r8, ror #17
+800316f4: mov     ip, sp
+800316f8: push    {fp, ip, lr, pc}
+800316fc: sub     fp, ip, #4
+80031700: mov     r0, #1
+80031704: bl      #0x8003166c
+80031708: ldr     r0, [pc, #4]
+8003170c: bl      #0x80302528
+80031710: ldm     sp, {fp, sp, pc}
+80031714: eorshi  r4, sp, r8, lsr r7
+80031718: mov     ip, sp
+8003171c: push    {fp, ip, lr, pc}
+80031720: sub     fp, ip, #4
+80031724: ldr     r3, [pc, #0x28]
+80031728: ldr     r2, [r3]
+8003172c: ldr     r0, [r3, #0x80]
+80031730: tst     r2, #1
+80031734: bne     #0x8003174c
+80031738: and     r0, r0, #0x30000000
+8003173c: subs    r3, r0, #0x30000000
+80031740: rsbs    r0, r3, #0
+80031744: adcs    r0, r0, r3
+80031748: ldm     sp, {fp, sp, pc}
+8003174c: mov     r0, #0
+80031750: ldm     sp, {fp, sp, pc}
+80031758: mov     ip, sp
+8003175c: push    {fp, ip, lr, pc}
+80031760: sub     fp, ip, #4
+80031764: ldr     r3, [pc, #0x20]
+80031768: ldr     r0, [r3]
+8003176c: ldr     r3, [r3, #0x80]
+80031770: ands    r0, r0, #1
+80031774: ldmeq   sp, {fp, sp, pc}
+80031778: and     r0, r3, #0x30000000
+8003177c: subs    r2, r0, #0x30000000
+80031780: rsbs    r0, r2, #0
+80031784: adcs    r0, r0, r2
+80031788: ldm     sp, {fp, sp, pc}
+80031790: mov     ip, sp
+80031794: push    {fp, ip, lr, pc}
+80031798: sub     fp, ip, #4
+8003179c: tst     r0, #0x4000000
+800317a0: mov     r2, r0
+800317a4: bne     #0x800317e0
+800317a8: ands    r0, r0, #0x2000000
+800317ac: bne     #0x800317cc
+800317b0: tst     r2, #0x1000000
+800317b4: ldmne   sp, {fp, sp, pc}
+800317b8: ldr     r1, [pc, #0x34]
+800317bc: ldr     r0, [pc, #0x34]
+800317c0: bl      #0x802fee88
+800317c4: mvn     r0, #0
+800317c8: ldm     sp, {fp, sp, pc}
+800317cc: ldr     r1, [pc, #0x20]
+800317d0: ldr     r0, [pc, #0x24]
+800317d4: bl      #0x802fee88
+800317d8: mvn     r0, #2
+800317dc: ldm     sp, {fp, sp, pc}
+800317e0: ldr     r1, [pc, #0xc]
+800317e4: ldr     r0, [pc, #0x14]
+800317e8: bl      #0x802fee88
+800317ec: mvn     r0, #1
+800317f0: ldm     sp, {fp, sp, pc}
+800317f4: ldrsbthi r5, [r0], -r8
+800317f8: eorshi  r4, r8, ip, lsr r1
+800317fc: eorshi  r4, r8, r8, lsl r1
+80031800: ldrshthi r4, [r8], -r4
+80031804: mov     ip, sp
+80031808: push    {fp, ip, lr, pc}
+8003180c: sub     fp, ip, #4
+80031810: bl      #0x80031790
+80031814: ldm     sp, {fp, sp, pc}
+80031818: mov     ip, sp
+8003181c: push    {fp, ip, lr, pc}
+80031820: sub     fp, ip, #4
+80031824: ldr     r2, [pc, #0x1c]
+80031828: ldr     r3, [pc, #0x1c]
+8003182c: ldr     r1, [r2, #0x54]
+80031830: bic     r1, r1, #0x300
+80031834: str     r1, [r2, #0x54]
+80031838: ldr     r2, [r3, #0x50]
+8003183c: bic     r2, r2, #0xa
+80031840: str     r2, [r3, #0x50]
+80031844: ldm     sp, {fp, sp, pc}
+80031850: mov     ip, sp
+80031854: push    {fp, ip, lr, pc}
+80031858: sub     fp, ip, #4
+8003185c: ldr     r3, [pc, #0xc]
+80031860: ldr     r2, [r3]
+80031864: bic     r2, r2, #2
+80031868: str     r2, [r3]
+8003186c: ldm     sp, {fp, sp, pc}
+80031874: mov     ip, sp
+80031878: push    {fp, ip, lr, pc}
+8003187c: sub     fp, ip, #4
+80031880: ldr     r3, [r0, #0x40]
+80031884: ldr     r0, [r3]
+80031888: lsr     r0, r0, r1
+8003188c: and     r0, r0, #1
+80031890: ldm     sp, {fp, sp, pc}
+80031894: mov     ip, sp
+80031898: push    {fp, ip, lr, pc}
+8003189c: sub     fp, ip, #4
+800318a0: ldr     r3, [r0, #0x40]
+800318a4: cmp     r2, #0
+800318a8: mov     r0, #1
+800318ac: ldr     r2, [r3]
+800318b0: biceq   r1, r2, r0, lsl r1
+800318b4: orrne   r1, r2, r0, lsl r1
+800318b8: str     r1, [r3]
+800318bc: ldm     sp, {fp, sp, pc}
+800318c0: mov     ip, sp
+800318c4: push    {fp, ip, lr, pc}
+800318c8: sub     fp, ip, #4
+800318cc: ldr     r3, [r0, #0x30]
+800318d0: add     r1, r1, r3
+800318d4: cmp     r1, #0x7f
+800318d8: addls   r0, r1, #0x40
+800318dc: mvnhi   r0, #0x15
+800318e0: ldm     sp, {fp, sp, pc}
+800318e4: mov     ip, sp
+800318e8: push    {fp, ip, lr, pc}
+800318ec: sub     fp, ip, #4
+800318f0: sub     sp, sp, #8
+800318f4: subs    r2, r0, #0
+800318f8: mov     r3, r1
+800318fc: blt     #0x80031974
+80031900: cmp     r2, #0x1f
+80031904: bgt     #0x80031958
+80031908: ldr     ip, [pc, #0x100]
+8003190c: cmp     r3, #2
+80031910: and     r2, r2, #0x1f
+80031914: beq     #0x800319c8
+80031918: cmp     r3, #0
+8003191c: beq     #0x80031984
+80031920: cmp     r3, #1
+80031924: bne     #0x800319f4
+80031928: ldr     r1, [ip, #0x18]
+8003192c: lsl     r3, r3, r2
+80031930: bic     r2, r1, r3
+80031934: str     r2, [ip, #0x18]
+80031938: ldr     r2, [ip, #0x28]
+8003193c: orr     r2, r2, r3
+80031940: str     r2, [ip, #0x28]
+80031944: ldr     r2, [ip, #4]
+80031948: orr     r3, r2, r3
+8003194c: str     r3, [ip, #4]
+80031950: sub     sp, fp, #0xc
+80031954: ldm     sp, {fp, sp, pc}
+80031958: cmp     r2, #0x3f
+8003195c: ble     #0x800319b8
+80031960: cmp     r2, #0x5f
+80031964: ble     #0x800319ec
+80031968: cmp     r2, #0x7f
+8003196c: ldrle   ip, [pc, #0xa0]
+80031970: ble     #0x8003190c
+80031974: ldr     r1, [pc, #0x9c]
+80031978: ldr     r0, [pc, #0x9c]
+8003197c: bl      #0x802fee88
+80031980: b       #0x80031950
+80031984: mov     r1, #1
+80031988: ldr     r3, [ip, #0x18]
+8003198c: lsl     r2, r1, r2
+80031990: mvn     r1, r2
+80031994: and     r3, r3, r1
+80031998: str     r3, [ip, #0x18]
+8003199c: ldr     r3, [ip, #0x28]
+800319a0: orr     r2, r3, r2
+800319a4: str     r2, [ip, #0x28]
+800319a8: ldr     r3, [ip, #4]
+800319ac: and     r1, r3, r1
+800319b0: str     r1, [ip, #4]
+800319b4: b       #0x80031950
+800319b8: cmp     r3, #2
+800319bc: ldr     ip, [pc, #0x5c]
+800319c0: and     r2, r2, #0x1f
+800319c4: bne     #0x80031918
+800319c8: mov     r1, #1
+800319cc: ldr     r3, [ip, #0x18]
+800319d0: lsl     r2, r1, r2
+800319d4: orr     r3, r3, r2
+800319d8: str     r3, [ip, #0x18]
+800319dc: ldr     r3, [ip, #0x28]
+800319e0: bic     r2, r3, r2
+800319e4: str     r2, [ip, #0x28]
+800319e8: b       #0x80031950
+800319ec: ldr     ip, [pc, #0x30]
+800319f0: b       #0x8003190c
+800319f4: str     r2, [sp]
+800319f8: ldr     r1, [pc, #0x28]
+800319fc: mov     r2, r3
+80031a00: ldr     r0, [pc, #0x24]
+80031a04: mov     r3, ip
+80031a08: bl      #0x802fee88
+80031a0c: b       #0x80031950
+80031a18: eorshi  r5, r0, ip, asr #10
+80031a1c: eorshi  r4, r8, r0, lsl #4
+80031a28: eorshi  r5, r0, ip, lsr #10
+80031a2c: ldrsbthi r4, [r8], -r4
+80031a30: mov     ip, sp
+80031a34: push    {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr, pc}
+80031a38: sub     fp, ip, #4
+80031a3c: sub     sp, sp, #0x14
+80031a40: ldr     r3, [r1, #0x40]
+80031a44: ldrh    r2, [r1, #0x34]
+80031a48: mov     r5, r1
+80031a4c: ldr     r7, [r3, #0x18]
+80031a50: ldr     ip, [r3, #0x28]
+80031a54: cmp     r2, #0
+80031a58: ldr     r8, [r3]
+80031a5c: mov     r6, r0
+80031a60: str     ip, [fp, #-0x30]
+80031a64: ldr     sl, [r3, #4]
+80031a68: beq     #0x80031b14
+80031a6c: mov     r4, #0
+80031a70: b       #0x80031ad4
+80031a74: ldr     r3, [fp, #-0x30]
+80031a78: and     sb, ip, r8
+80031a7c: and     lr, ip, sl
+80031a80: ands    r2, ip, r3
+80031a84: lsr     sb, sb, r4
+80031a88: lsr     lr, lr, r4
+80031a8c: mov     r0, r6
+80031a90: ldr     r1, [pc, #0x90]
+80031a94: mov     r3, r2
+80031a98: beq     #0x80031b1c
+80031a9c: ldr     r3, [pc, #0x88]
+80031aa0: ldr     r2, [pc, #0x88]
+80031aa4: tst     ip, sl
+80031aa8: movne   r2, r3
+80031aac: tst     ip, r8
+80031ab0: ldr     r3, [pc, #0x7c]
+80031ab4: ldr     ip, [pc, #0x7c]
+80031ab8: ldr     r1, [pc, #0x7c]
+80031abc: moveq   r3, ip
+80031ac0: bl      #0x800d5f38
+80031ac4: ldrh    r3, [r5, #0x34]
+80031ac8: add     r4, r4, #1
+80031acc: cmp     r3, r4
+80031ad0: ble     #0x80031b14
+80031ad4: ldr     r2, [r5, #0x30]
+80031ad8: ldr     r1, [pc, #0x60]
+80031adc: add     r2, r4, r2
+80031ae0: mov     r0, r6
+80031ae4: bl      #0x800d5f38
+80031ae8: mov     ip, #1
+80031aec: lsl     ip, ip, r4
+80031af0: tst     ip, r7
+80031af4: beq     #0x80031a74
+80031af8: mov     r0, r6
+80031afc: ldr     r1, [pc, #0x40]
+80031b00: bl      #0x800d5f38
+80031b04: ldrh    r3, [r5, #0x34]
+80031b08: add     r4, r4, #1
+80031b0c: cmp     r3, r4
+80031b10: bgt     #0x80031ad4
+80031b14: sub     sp, fp, #0x28
+80031b18: ldm     sp, {r4, r5, r6, r7, r8, sb, sl, fp, sp, pc}
+80031b1c: stm     sp, {sb, lr}
+80031b20: bl      #0x800d5f38
+80031b24: b       #0x80031ac4
+80031b28: eorshi  r4, r8, r0, asr #4
+80031b2c: eorshi  r7, r8, r0, asr #24
+80031b30: eorshi  sl, sl, r0, rrx
+80031b34: eorshi  ip, sb, ip, lsr #14
+80031b38: ldrsbthi pc, [sb], -r4
+80031b3c: eorshi  r4, r8, r8, lsr r2
+80031b40: eorshi  r4, r8, r8, lsr #4
+80031b44: eorshi  r4, r8, r4, lsr r2
+80031b48: mov     ip, sp
+80031b4c: push    {r3, r4, r5, r6, fp, ip, lr, pc}
+80031b50: sub     fp, ip, #4
+80031b54: mov     r4, r0
+80031b58: ldr     r0, [pc, #0x6c]
+80031b5c: mov     r5, r1
+80031b60: mov     r6, r2
+80031b64: bl      #0x80302690
+80031b68: ldr     r3, [r4, #0x40]
+80031b6c: mov     r1, #1
+80031b70: cmp     r6, #0
+80031b74: lsl     r1, r1, r5
+80031b78: ldr     r0, [r3, #0x18]
+80031b7c: mvn     r2, r1
+80031b80: and     r0, r2, r0
+80031b84: str     r0, [r3, #0x18]
+80031b88: ldr     r0, [r3, #0x28]
+80031b8c: orr     r0, r1, r0
+80031b90: str     r0, [r3, #0x28]
+80031b94: ldr     r0, [r3, #4]
+80031b98: orr     r0, r1, r0
+80031b9c: str     r0, [r3, #4]
+80031ba0: ldr     r3, [r4, #0x40]
+80031ba4: ldr     r0, [pc, #0x20]
+80031ba8: ldreq   r1, [r3]
+80031bac: ldrne   r2, [r3]
+80031bb0: andeq   r2, r2, r1
+80031bb4: orrne   r1, r1, r2
+80031bb8: streq   r2, [r3]
+80031bbc: strne   r1, [r3]
+80031bc0: bl      #0x80302528
+80031bc4: mov     r0, #0
+80031bc8: ldm     sp, {r3, r4, r5, r6, fp, sp, pc}
+80031bcc: mlashi  sp, r0, sb, r4
+80031bd0: mov     ip, sp
+80031bd4: push    {r3, r4, r5, r6, fp, ip, lr, pc}
+80031bd8: sub     fp, ip, #4
+80031bdc: ldr     r4, [pc, #0x50]
+80031be0: mov     r5, r0
+80031be4: mov     r0, r4
+80031be8: mov     r6, r1
+80031bec: bl      #0x80302690
+80031bf0: ldr     r3, [r5, #0x40]
+80031bf4: mov     r1, #1
+80031bf8: mov     r0, r4
+80031bfc: lsl     r1, r1, r6
+80031c00: ldr     ip, [r3, #0x18]
+80031c04: mvn     r2, r1
+80031c08: and     ip, r2, ip
+80031c0c: str     ip, [r3, #0x18]
+80031c10: ldr     ip, [r3, #0x28]
+80031c14: orr     r1, r1, ip
+80031c18: str     r1, [r3, #0x28]
+80031c1c: ldr     r1, [r3, #4]
+80031c20: and     r2, r2, r1
+80031c24: str     r2, [r3, #4]
+80031c28: bl      #0x80302528
+80031c2c: mov     r0, #0
+80031c30: ldm     sp, {r3, r4, r5, r6, fp, sp, pc}
+80031c34: mlashi  sp, r0, sb, r4
+80031c38: mov     ip, sp
+80031c3c: push    {r3, r4, r5, r6, fp, ip, lr, pc}
+80031c40: sub     fp, ip, #4
+80031c44: ldr     r4, [pc, #0x58]
+80031c48: mov     r5, r0
+80031c4c: mov     r0, r4
+80031c50: mov     r6, r1
+80031c54: bl      #0x80302690
+80031c58: ldr     r1, [r5, #0x30]
+80031c5c: ldr     r3, [pc, #0x44]
+80031c60: add     r1, r6, r1
+80031c64: cmp     r1, #0
+80031c68: asr     r0, r1, #0x1f
+80031c6c: add     r2, r1, #0x1f
+80031c70: movge   r2, r1
+80031c74: lsr     r0, r0, #0x1b
+80031c78: asr     r2, r2, #5
+80031c7c: add     r1, r1, r0
+80031c80: and     r1, r1, #0x1f
+80031c84: ldr     ip, [r3, r2, lsl #2]
+80031c88: rsb     r1, r0, r1
+80031c8c: mov     lr, #1
+80031c90: mov     r0, r4
+80031c94: orr     r1, ip, lr, lsl r1
+80031c98: str     r1, [r3, r2, lsl #2]
+80031c9c: bl      #0x80302528
+80031ca0: ldm     sp, {r3, r4, r5, r6, fp, sp, pc}
+80031ca4: mlashi  sp, r0, sb, r4
+80031ca8: ldrshthi r7, [pc], -r0
+80031cac: mov     ip, sp
+80031cb0: push    {r4, r5, fp, ip, lr, pc}
+80031cb4: sub     fp, ip, #4
+80031cb8: mov     r4, r0
+80031cbc: ldr     r0, [pc, #0x90]
+80031cc0: mov     r5, r1
+80031cc4: bl      #0x80302690
+80031cc8: ldr     r1, [r4, #0x30]
+80031ccc: ldr     r3, [pc, #0x84]
+80031cd0: add     r1, r5, r1
+80031cd4: cmp     r1, #0
+80031cd8: add     r2, r1, #0x1f
+80031cdc: movge   r2, r1
+80031ce0: add     ip, r3, #0x10
+80031ce4: asr     r2, r2, #5
+80031ce8: and     r0, r1, #0x1f
+80031cec: ldr     ip, [ip, r2, lsl #2]
+80031cf0: lsr     ip, ip, r0
+80031cf4: tst     ip, #1
+80031cf8: beq     #0x80031d44
+80031cfc: ldr     ip, [r3, r2, lsl #2]
+80031d00: lsr     r0, ip, r0
+80031d04: tst     r0, #1
+80031d08: beq     #0x80031d4c
+80031d0c: asr     r0, r1, #0x1f
+80031d10: ldr     ip, [r3, r2, lsl #2]
+80031d14: lsr     r0, r0, #0x1b
+80031d18: add     r1, r1, r0
+80031d1c: and     r1, r1, #0x1f
+80031d20: rsb     r0, r0, r1
+80031d24: mov     r1, #1
+80031d28: mov     r4, #0
+80031d2c: bic     r0, ip, r1, lsl r0
+80031d30: str     r0, [r3, r2, lsl #2]
+80031d34: ldr     r0, [pc, #0x18]
+80031d38: bl      #0x80302528
+80031d3c: mov     r0, r4
+80031d40: ldm     sp, {r4, r5, fp, sp, pc}
+80031d44: mvn     r4, #0
+80031d48: b       #0x80031d34
+80031d4c: mvn     r4, #0xc
+80031d50: b       #0x80031d34
+80031d54: mlashi  sp, r0, sb, r4
+80031d58: ldrshthi r7, [pc], -r0
+80031d5c: mov     ip, sp
+80031d60: push    {r3, r4, fp, ip, lr, pc}
+80031d64: sub     fp, ip, #4
+80031d68: subs    r4, r0, #0
+80031d6c: beq     #0x80031dd8
+80031d70: ldr     r3, [r4]
+80031d74: cmp     r3, #0xbf
+80031d78: bhi     #0x80031dcc
+80031d7c: ldr     r3, [r4, #8]
+80031d80: sub     r0, r3, #1
+80031d84: cmp     r3, #8
+80031d88: cmpne   r0, #3
+80031d8c: movls   r0, #0
+80031d90: movhi   r0, #1
+80031d94: bhi     #0x80031dcc
+80031d98: ldr     r3, [r4, #0xc]
+80031d9c: cmp     r3, #1
+80031da0: ldmhi   sp, {r3, r4, fp, sp, pc}
+80031da4: ldr     r3, [r4, #0x10]
+80031da8: cmp     r3, #2
+80031dac: ldmhi   sp, {r3, r4, fp, sp, pc}
+80031db0: beq     #0x80031dc4
+80031db4: ldr     r3, [r4, #4]
+80031db8: sub     r3, r3, #0x40
+80031dbc: cmp     r3, #0xbf
+80031dc0: bhi     #0x80031dd4
+80031dc4: mov     r0, #1
+80031dc8: ldm     sp, {r3, r4, fp, sp, pc}
+80031dcc: mov     r0, #0
+80031dd0: ldm     sp, {r3, r4, fp, sp, pc}
+80031dd4: ldm     sp, {r3, r4, fp, sp, pc}
+80031dd8: ldr     r1, [pc, #0xc]
+80031ddc: ldr     r0, [pc, #0xc]
+80031de0: bl      #0x802fee88
+80031de4: mov     r0, r4
+80031de8: ldm     sp, {r3, r4, fp, sp, pc}
+80031dec: eorshi  r5, r0, r4, ror #10
+80031df0: eorshi  r4, r8, r8, asr r2
+80031df4: mov     ip, sp
+80031df8: push    {fp, ip, lr, pc}
+80031dfc: sub     fp, ip, #4
+80031e00: subs    r2, r0, #0
+80031e04: blt     #0x80031e44
+80031e08: cmp     r2, #0x1f
+80031e0c: bgt     #0x80031e28
+80031e10: ldr     r3, [pc, #0x50]
+80031e14: ldr     r0, [r3]
+80031e18: and     r2, r2, #0x1f
+80031e1c: lsr     r0, r0, r2
+80031e20: and     r0, r0, #1
+80031e24: ldm     sp, {fp, sp, pc}
+80031e28: cmp     r2, #0x3f
+80031e2c: ble     #0x80031e58
+80031e30: cmp     r2, #0x5f
+80031e34: ble     #0x80031e60
+80031e38: cmp     r2, #0x7f
+80031e3c: ldrle   r3, [pc, #0x28]
+80031e40: ble     #0x80031e14
+80031e44: ldr     r1, [pc, #0x24]
+80031e48: ldr     r0, [pc, #0x24]
+80031e4c: bl      #0x802fee88
+80031e50: mov     r0, #0
+80031e54: ldm     sp, {fp, sp, pc}
+80031e58: ldr     r3, [pc, #0x18]
+80031e5c: b       #0x80031e14
+80031e60: ldr     r3, [pc, #0x14]
+80031e64: b       #0x80031e14
+80031e70: eorshi  r5, r0, r0, lsl #11
+80031e74: eorshi  r4, r8, r0, ror r2
+80031e80: mov     ip, sp
+80031e84: push    {r4, r5, fp, ip, lr, pc}
+80031e88: sub     fp, ip, #4
+80031e8c: sub     sp, sp, #8
+80031e90: subs    r5, r0, #0
+80031e94: beq     #0x80031f50
+80031e98: ldr     r0, [r5]
+80031e9c: cmp     r0, #0xbf
+80031ea0: bls     #0x80031ed0
+80031ea4: ldr     r3, [pc, #0xb4]
+80031ea8: ldrb    r3, [r3, #0x14]
+80031eac: cmp     r3, #0
+80031eb0: bne     #0x80031f3c
+80031eb4: mov     r4, #0
+80031eb8: ldr     r3, [r5, #4]
+80031ebc: subs    r3, r3, r4
+80031ec0: rsbs    r0, r3, #0
+80031ec4: adcs    r0, r0, r3
+80031ec8: sub     sp, fp, #0x14
+80031ecc: ldm     sp, {r4, r5, fp, sp, pc}
+80031ed0: mov     r1, #0
+80031ed4: bl      #0x800318e4
+80031ed8: ldr     r4, [r5, #8]
+80031edc: cmp     r4, #0
+80031ee0: ble     #0x80031ef4
+80031ee4: ldr     r0, [pc, #0x78]
+80031ee8: bl      #0x801a02e4
+80031eec: subs    r4, r4, #1
+80031ef0: bne     #0x80031ee4
+80031ef4: ldr     r0, [r5]
+80031ef8: bl      #0x80031df4
+80031efc: ldr     r3, [pc, #0x5c]
+80031f00: ldrb    r3, [r3, #0x2c]
+80031f04: cmp     r3, #0
+80031f08: mov     r4, r0
+80031f0c: beq     #0x80031eb8
+80031f10: ldm     r5, {r2, lr}
+80031f14: ldr     r3, [r5, #8]
+80031f18: ldr     ip, [pc, #0x48]
+80031f1c: cmp     lr, #0
+80031f20: stm     sp, {r3, r4}
+80031f24: ldr     r1, [pc, #0x40]
+80031f28: ldr     r3, [pc, #0x40]
+80031f2c: ldr     r0, [pc, #0x40]
+80031f30: movne   r3, ip
+80031f34: bl      #0x802fee88
+80031f38: b       #0x80031eb8
+80031f3c: mov     r2, r0
+80031f40: ldr     r1, [pc, #0x30]
+80031f44: ldr     r0, [pc, #0x30]
+80031f48: bl      #0x802fee88
+80031f4c: b       #0x80031eb4
+80031f50: ldr     r1, [pc, #0x20]
+80031f54: ldr     r0, [pc, #0x24]
+80031f58: bl      #0x802fee88
+80031f5c: b       #0x80031eb4
+80031f60: eorshi  r2, pc, r8, lsr r6
+80031f68: eorshi  r4, r8, ip, lsl #5
+80031f6c: eorshi  r5, r0, ip, lsr #11
+80031f70: mlashi  r8, r4, r2, r4
+80031f74: ldrhthi r4, [r8], -r4
+80031f78: mlashi  r0, r4, r5, r5
+80031f7c: mlashi  r8, r8, r2, r4
+80031f80: eorshi  r4, r8, r8, asr r2
+80031f84: mov     ip, sp
+80031f88: push    {r4, r5, r6, r7, r8, sl, fp, ip, lr, pc}
+80031f8c: sub     fp, ip, #4
+80031f90: cmp     r2, #0x7f
+80031f94: mov     r6, r0
+80031f98: mov     sl, r3
+80031f9c: bgt     #0x8003200c
+80031fa0: add     r5, r2, r3
+80031fa4: cmp     r5, #0x80
+80031fa8: movgt   r3, #1
+80031fac: ldrgt   r0, [fp, #4]
+80031fb0: movgt   r5, #0x80
+80031fb4: rsbgt   sl, r2, #0x80
+80031fb8: strgt   r3, [r0]
+80031fbc: uxth    r0, r2
+80031fc0: add     r3, r6, r2
+80031fc4: cmp     r0, r5
+80031fc8: str     r3, [r1]
+80031fcc: mov     r4, r0
+80031fd0: bge     #0x80032004
+80031fd4: mov     r8, #0x31
+80031fd8: mov     r7, #0x30
+80031fdc: bl      #0x80031df4
+80031fe0: add     r3, r4, #1
+80031fe4: cmp     r0, #0
+80031fe8: moveq   r2, r7
+80031fec: movne   r2, r8
+80031ff0: strb    r2, [r6, r4]
+80031ff4: uxth    r4, r3
+80031ff8: cmp     r4, r5
+80031ffc: mov     r0, r4
+80032000: blt     #0x80031fdc
+80032004: mov     r0, sl
+80032008: ldm     sp, {r4, r5, r6, r7, r8, sl, fp, sp, pc}
+8003200c: ldr     r0, [fp, #4]
+80032010: mov     r3, #1
+80032014: mov     sl, #0
+80032018: str     r3, [r0]
+8003201c: mov     r0, sl
+80032020: ldm     sp, {r4, r5, r6, r7, r8, sl, fp, sp, pc}
+80032024: mov     ip, sp
+80032028: push    {fp, ip, lr, pc}
+8003202c: sub     fp, ip, #4
+80032030: subs    r2, r0, #0
+80032034: mov     r3, r1
+80032038: blt     #0x8003209c
+8003203c: cmp     r2, #0x1f
+80032040: bgt     #0x80032068
+80032044: ldr     r0, [pc, #0x70]
+80032048: cmp     r3, #0
+8003204c: and     r2, r2, #0x1f
+80032050: beq     #0x80032088
+80032054: ldr     r3, [r0]
+80032058: mov     r1, #1
+8003205c: orr     r2, r3, r1, lsl r2
+80032060: str     r2, [r0]
+80032064: ldm     sp, {fp, sp, pc}
+80032068: cmp     r2, #0x3f
+8003206c: ble     #0x800320ac
+80032070: cmp     r2, #0x5f
+80032074: ble     #0x800320b4
+80032078: cmp     r2, #0x7f
+8003207c: bgt     #0x8003209c
+80032080: ldr     r0, [pc, #0x38]
+80032084: b       #0x80032048
+80032088: ldr     r3, [r0]
+8003208c: mov     r1, #1
+80032090: bic     r2, r3, r1, lsl r2
+80032094: str     r2, [r0]
+80032098: ldm     sp, {fp, sp, pc}
+8003209c: ldr     r1, [pc, #0x20]
+800320a0: ldr     r0, [pc, #0x20]
+800320a4: bl      #0x802fee88
+800320a8: ldm     sp, {fp, sp, pc}
+800320ac: ldr     r0, [pc, #0x18]
+800320b0: b       #0x80032048
+800320b4: ldr     r0, [pc, #0x14]
+800320b8: b       #0x80032048
+800320c4: eorshi  r5, r0, r8, asr #11
+800320c8: eorshi  r4, r8, r8, ror #5
+800320d4: mov     ip, sp
+800320d8: push    {r3, r4, r5, r6, fp, ip, lr, pc}
+800320dc: sub     fp, ip, #4
+800320e0: cmp     r2, #0x180
+800320e4: mov     r6, r2
+800320e8: bhi     #0x800321ac
+800320ec: mov     ip, sp
+800320f0: bic     r3, ip, #0x1fc0
+800320f4: bic     r3, r3, #0x3f
+800320f8: ldr     r3, [r3, #8]
+800320fc: adds    ip, r1, r2
+80032100: sbcslo  ip, ip, r3
+80032104: movlo   r3, #0
+80032108: cmp     r3, #0
+8003210c: beq     #0x80032120
+80032110: cmp     r2, #0
+80032114: bne     #0x8003218c
+80032118: mov     r0, r6
+8003211c: ldm     sp, {r3, r4, r5, r6, fp, sp, pc}
+80032120: ldr     r0, [pc, #0x98]
+80032124: bl      #0x8019f184
+80032128: cmp     r0, #0
+8003212c: bne     #0x80032198
+80032130: ldr     r5, [pc, #0x8c]
+80032134: umull   r3, r5, r5, r6
+80032138: lsrs    r5, r5, #1
+8003213c: beq     #0x80032118

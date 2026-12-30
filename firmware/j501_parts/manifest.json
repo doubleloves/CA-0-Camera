@@ -1,0 +1,45 @@
+{
+  "image_sha256": "a83df5f9b433e8e93c18c9ceedf199b7fc9f91da0c699c6a24f4c5c677268dad",
+  "samples": [
+    {
+      "file": "prkbios_release.bin",
+      "offset": 221440,
+      "method": "gzip member; FLG.FNAME=prkbios_release.bin; zlib completes CRC and ISIZE validation",
+      "size": 819200,
+      "sha256": "1f25f1743d1efaec2305d08ca741c6ad63af150638966c22dc739688814e76f7"
+    },
+    {
+      "file": "J501-A7LS-688.kconfig",
+      "offset": 11374284,
+      "method": "IKCFG_ST + gzip member + IKCFG_ED; verified decompression, configuration only",
+      "size": 34351,
+      "sha256": "81aab550c0f8de914029d32f056689e801691f7985179543c0c53b40ada27875"
+    },
+    {
+      "file": "console-bootargs.txt",
+      "offset": 711832,
+      "method": "raw null-terminated field in the ROM data area; not recovered runtime state",
+      "size": 59,
+      "sha256": "0f4afff8011883f0e34e9105319bab0020a44fcb61bc00bcd5e36469565e568d"
+    },
+    {
+      "file": "rom-c0008000-to-rom-a80000.bin",
+      "offset": 32768,
+      "method": "Linear static analysis slice from 0x8000 to 0xa80000; module translation, data vs code and filesystem boundaries not assumed",
+      "size": 10977280,
+      "sha256": "0f24351eb28686511c864c1fd8fbc3582552686582543f0b4491c41eaa5d552b"
+    },
+    {
+      "file": "rom-late-c0a80000-to-rom-bd7800.txtdata",
+      "offset": 11010048,
+      "method": "Linear static analysis slice from 0xa80000 to 0xbd7800; module translation, data vs code and filesystem boundaries not assumed",
+      "size": 1406976,
+      "sha256": "44b70d51efa2af03a77e5e62034061d1c2d5ea78d76effe64038680ae0328b5b"
+    }
+  ],
+  "not_recovered": [
+    "Validated relocation/record layout for every external or overlay section",
+    "Complete application root filesystem image",
+    "Runtime state machine, NVR write pipeline or complete UART driver argument flow"
+  ]
+}
