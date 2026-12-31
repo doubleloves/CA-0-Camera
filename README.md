@@ -63,7 +63,7 @@ CA-0-Camera/
 ├── README.md                          ← 本文件（白话总览）
 ├── docs/                              ← 精选文档（约 50 篇）
 │   ├── 01-总览与结案/                 项目交接、FINAL-SYNTHESIS、FINAL-CLOSURE、deep/E1-F3 等
-│   ├── 02-硬件USB与写保护/             ★ 本阶段核心：HANDOFF-USB、SUB_A..G、写保护结案白话版
+│   ├── 02-硬件USB与写保护/             ★ 本阶段核心：HANDOFF-USB、SUB_A..G、写保护结案白话版、写入能力验证与 ca0tool 软件说明
 │   ├── 03-升级包OTA与回写/             COMPARE-251-vs-REF、T1/T4/T5/T6、rewrite65-67、REPORT-29
 │   ├── 04-固件结构容器与文件系统/       T2/T3/T7/T8、FUNCTION-INVENTORY、REWRITE-PLAN
 │   ├── 05-功能与交互研究/              FUNCTION-ARCHITECTURE.svg
@@ -81,6 +81,8 @@ CA-0-Camera/
 │   ├── kernel_fio_disasm.txt / ...2.txt   内核 NAND/FIO 驱动反汇编
 │   └── amboot_2016.bin                2016 PRK#1 对照样本
 └── tools/
+    ├── ca0tool.py                      ★ 主机端 NAND 读写工具：status / read / write /
+    │                                     writeimg / verifyimg / flashimg / backup / erase / badblocks
     ├── verify_firmware.py              只读回归校验器（REF/251 两版 ALL PASS）
     └── directusb/                      USB 通道 + payload 生成/注入/扫描 全部脚本与 payload 小文件
 ```

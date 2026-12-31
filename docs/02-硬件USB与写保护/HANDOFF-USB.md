@@ -255,3 +255,14 @@ python -X utf8 -B wtest2.py
   3. 调 BLD 函数：擦 `0xc0013a88(block)`、编程 `0xc0013f5c(block,page,cnt,buf)`、读 `0xc0014c84(buf,off,len)`、高层编程 `0xc0006030(buf,len,start_blk,cnt,cb,0)`
   4. 写完若要恢复保护：`0xc0000a8c(0x27)` + `0xc0000c1c(0x27)`（或直接 MASK|=0x80）
 - 设备结束状态：正常在 usbdl 存活，pin39 已恢复原样（GPIO 输出低=受保护）。
+
+
+### 7.12｜2026-12-31 上午 写入能力验证 + ca0tool 软件
+
+- **wp9a/b/c 全 PASS**（`mk_payload_wp9.py a|b|c` + `run_wp9.py`）：a 单页写+读回 0x800；b `cnt=3` 多页写；c 高层 `0xc0006030`（0x1000/897）返回 0 且读回正确（此前 -6 是 WP 挡的）。测完块 896/897 已擦回 FF。
+- **踩坑四连**：① payload 里 `ldr` 读 `0x07000000` 这类 flash 偏移地址不是内存映射→数据异常挂死（读 flash 必须 `0xc0014c84`）；② `0xc0014c84` 写入 DDR 缓冲走的是 CPU 写（在 D-cache），主机 usbdl 看不到→要 `0xc0000744(buf,len)` 刷 cache；③ 测试脚本的尾部 `peek` 和读回用同一 RB 缓冲→把 RB 前 16B 盖成 FF（是假 bug）；④ `0xc0014c84` 返回码=字节数（不是 0）。
+- **大量写入**：`0xc0013f5c` 的 `cnt` 是多页合并成**一次 DMA**（`pagesize*count`）；`cnt=64`（128KB）会写坏（首错 @0x600c）→ 必须**逐页 `cnt=1`**（与 `0xc0006030` 内部做法一致）。主机端校验改为**设备端逐页读回比对**（只回 mismatch 数 + 首个位置），不再主机逐字读（32768 字要 1 分钟）。
+- **bulk 下载（提速）**：`cmd0(flag=2,dst) → 应答 → cmd1(crc) → 一次 bulk(≤8KB) → [长度%512==0 时补 ZLP] → 应答`；**一轮一传输**：单次 8KB 0.01s；128KB 单次写或同轮分块写会 `Pipe error` 挂设备；大文件用多轮循环（每轮 8KB 独立）。**ZLP 必需**（cmd1 不带长度，设备靠 short packet 判结束）。
+- **ca0tool.py**（`tools/ca0tool.py`，本机副本在 directusb/）：`status / protect on|off / erase / read / write / badblocks / writeimg / verifyimg / flashimg / backup` 全部实机通过。实测：128KB 整块写+校验 1.58s；3 块跨块写 5.2s；坏块表 `[36,459,683,804,807]`；差分写第二次全 skip；整片备份 32 块（每块 19s），与旧 dump 31/32 一致（第 24 块 2 个单比特差，ECC 弱位）。
+- **备份位置**：`D:/360行车记录仪/backup_20261231/ca0_00..31.bin`（+manifest 同目录）。
+- **坑**：`recv(15)` 备份在设备做过大量操作后连续拉 16 块以上可能卡死（重插电后 15..31 正常）；重插电后先做备份较稳。句柄关闭要 `usb.util.dispose_resources + managed_close`，否则退出码变 1。

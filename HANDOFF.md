@@ -8,7 +8,7 @@
 
 ## 0｜一句话现状
 
-**USB 通道通了、全片能读、写保护根因找到、NAND 擦/写已实测成功（block 896 写入图案/擦回全 FF）；还没做的是“真正改一版固件并刷回去开机验证”。**
+**USB 通道通了、全片能读、写保护根因找到、NAND 擦/写已实测成功；主机端软件 `tools/ca0tool.py` 已完成并验证（status/write/read/erase/badblocks/writeimg/verifyimg/flashimg/backup）；还没做的是“真正改一版固件并刷回去开机验证”。**
 
 - 设备：360 行车记录仪 J501，Ambarella A7LS（ARMv6），NAND = SK hynix **H27U1G8F2B**TR-BC 128 MiB（READID `AD F1 00 1D`，2 KB 页 × 64 页 × 1024 块）
 - 板上固件：2015-11/12 版；参考样本 `A7LS-Firmware-688.bin`（48,369,664 B，sha256 `a83df5f9…7268dad`）；官方 251 包（2015-08）
@@ -26,6 +26,8 @@
 | payload 注入后安全回 usbdl | ✅ | `HANDOFF-USB.md §6` 的 reinit3 配方（**先开 IRQ**） |
 | **写保护根因** | ✅ **已解** | 见 §2 |
 | **NAND 擦/写** | ✅ **实测通过** | block 896：编程读回 `a5a50000..03`，擦除读回 `ffffffff` |
+| 写入能力全面验证（单页/多页/高层/整块/跨块/差分/备份） | ✅ 2026-12-31 | 见 `docs/02-硬件USB与写保护/写入能力验证与ca0tool软件.md` |
+| 主机端软件 `tools/ca0tool.py` | ✅ 已完成并实测 | 坏块跳过 / 设备端校验 / bulk 提速 / 整片备份 |
 | 修改固件并刷回开机 | ⬜ 未做 | 下一步 |
 | SD 卡升级路线（B 路） | ⬜ 未实测 | 说明书 tier 见 §6 |
 
@@ -96,6 +98,23 @@ python -X utf8 -B scan_gpio.py 0 128                    # 逐针 GPIO 扫描（�
 4. 有硬件条件时，可补量 NAND pin19(WP#) 电压做旁证；但软件已闭环，非必须。
 
 ---
+
+## 5.5｜ca0tool 速查（`tools/ca0tool.py`）
+
+```bash
+python -X utf8 -B ca0tool.py status
+python -X utf8 -B ca0tool.py badblocks
+python -X utf8 -B ca0tool.py read <off> <len> <file>
+python -X utf8 -B ca0tool.py write <block> <page> <file>
+python -X utf8 -B ca0tool.py writeimg <start_block> <file>      # 跨块 + 自动跳坏块
+python -X utf8 -B ca0tool.py verifyimg <start_block> <file>
+python -X utf8 -B ca0tool.py flashimg <start_block> <file>      # 差分写（相同块跳过）
+python -X utf8 -B ca0tool.py backup <prefix> [start end]        # 32 块整片备份
+python -X utf8 -B ca0tool.py erase <block>
+python -X utf8 -B ca0tool.py protect on|off
+```
+要点：逐页 `cnt=1` 编程；bulk 数据每轮 ≤8KB 且 512 整数倍要补 ZLP；读 flash 走 `0xc0014c84`；payload 内写缓冲要用 `0xc0000744` 刷 cache；一进程一 payload + `dispose_resources` 关句柄。
+本机已有整片备份：`D:/360行车记录仪/backup_20261231/ca0_00..31.bin`。
 
 ## 6｜文档与固件在哪
 
